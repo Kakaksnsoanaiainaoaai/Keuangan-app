@@ -1,0 +1,74 @@
+/* ===========================
+   IMPORT CSS
+=========================== */
+
+@import url("css/dashboard.css");
+@import url("css/form.css");
+@import url("css/riwayat.css");
+@import url("css/statistik.css");
+
+/* ===========================
+   RESET
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f5f7fa;
+    color:#333;
+    min-height:100vh;
+}
+
+/* Hilangkan outline biru default */
+button,
+input,
+select{
+    outline:none;
+    border:none;
+    font-family:inherit;
+}
+
+/* Cursor */
+button{
+    cursor:pointer;
+}
+
+/* Link */
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+/* Gambar */
+img{
+    max-width:100%;
+    display:block;
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar{
+    width:8px;
+}
+
+::-webkit-scrollbar-track{
+    background:#eeeeee;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#667eea;
+    border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background:#5568d8;
+}

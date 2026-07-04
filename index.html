@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Finance</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    
+    <div id="toast" class="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastMessage">Berhasil</span>
+</div>
+
+<!-- ========================= -->
+<!-- Sidebar -->
+<!-- ========================= -->
+
+<div id="overlay" class="overlay"></div>
+
+<aside id="sidebar" class="sidebar">
+
+    <div class="sidebar-header">
+
+        <h2>
+
+            <i class="fa-solid fa-wallet"></i>
+
+            My Finance
+
+        </h2>
+
+    </div>
+
+    <ul>
+
+        <li>
+            <a href="#">
+                <i class="fa-solid fa-house"></i>
+                Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                <i class="fa-solid fa-chart-column"></i>
+                Statistik
+            </a>
+        </li>
+
+        <li>
+            <a href="#">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                Riwayat
+            </a>
+        </li>
+
+        <hr>
+
+        <li>
+
+            <a href="#" id="menuPengaturan">
+
+                <i class="fa-solid fa-gear"></i>
+
+                Pengaturan
+
+            </a>
+
+        </li>
+
+    </ul>
+
+</aside>
+
+<header class="header">
+    
+    <button id="menuBtn" class="menu-btn">
+
+    <i id="menuIcon" class="fa-solid fa-bars"></i>
+
+</button>
+
+    <div>
+
+        <h1>
+
+            <i class="fa-solid fa-wallet"></i>
+
+            My Finance
+
+        </h1>
+
+        <p>Kelola keuanganmu dengan mudah</p>
+
+    </div>
+
+</header>
+
+<main class="container">
+
+    <!-- Saldo -->
+    <section class="saldo-card">
+        <h2>Saldo Saat Ini</h2>
+
+        <h1 id="saldo">
+            Rp0
+        </h1>
+    </section>
+
+    <!-- Ringkasan -->
+    <section class="summary">
+
+        <div class="card pemasukan">
+            <i class="fa-solid fa-arrow-trend-up"></i>
+
+            <h3>Pemasukan</h3>
+
+            <p id="totalPemasukan">
+                Rp0
+            </p>
+        </div>
+
+        <div class="card pengeluaran">
+            <i class="fa-solid fa-arrow-trend-down"></i>
+
+            <h3>Pengeluaran</h3>
+
+            <p id="totalPengeluaran">
+                Rp0
+            </p>
+        </div>
+
+    </section>
+    
+    <!-- ========================= -->
+<!-- Statistik -->
+<!-- ========================= -->
+
+<section class="stats-card">
+
+    <h2>
+        <i class="fa-solid fa-chart-column"></i>
+        Statistik Keuangan
+    </h2>
+
+    <div class="stats-grid">
+
+        <div class="stat-box">
+
+            <i class="fa-solid fa-list-check"></i>
+
+            <h3>Total Transaksi</h3>
+
+            <p id="statTotalTransaksi">
+                0
+            </p>
+
+        </div>
+
+        <div class="stat-box">
+
+            <i class="fa-solid fa-coins"></i>
+
+            <h3>Rata-rata Pemasukan</h3>
+
+            <p id="statAvgIncome">
+                Rp0
+            </p>
+
+        </div>
+
+        <div class="stat-box">
+
+            <i class="fa-solid fa-credit-card"></i>
+
+            <h3>Rata-rata Pengeluaran</h3>
+
+            <p id="statAvgExpense">
+                Rp0
+            </p>
+
+        </div>
+
+        <div class="stat-box">
+
+            <i class="fa-solid fa-crown"></i>
+
+            <h3>Pengeluaran Terbesar</h3>
+
+            <p id="statMaxExpense">
+                Rp0
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================= -->
+<!-- Grafik -->
+<!-- ========================= -->
+
+<section class="chart-card">
+
+    <h2>
+
+        <i class="fa-solid fa-chart-pie"></i>
+
+        Grafik Keuangan
+
+    </h2>
+
+    <canvas id="financeChart"></canvas>
+
+</section>
+
+<div class="chart-card">
+
+    <h2>
+
+        <i class="fa-solid fa-chart-pie"></i>
+
+        Kategori Pengeluaran
+
+    </h2>
+
+    <canvas id="expenseCategoryChart"></canvas>
+
+</div>
+
+<div class="chart-card">
+
+    <h2>
+
+        <i class="fa-solid fa-chart-column"></i>
+
+        Pemasukan vs Pengeluaran Bulanan
+
+    </h2>
+
+    <canvas id="monthlyChart"></canvas>
+
+</div>
+
+<!-- ========================= -->
+<!-- Insight Keuangan -->
+<!-- ========================= -->
+
+<section class="insight-card">
+
+    <h2>
+
+        <i class="fa-solid fa-lightbulb"></i>
+
+        Insight Keuangan
+
+    </h2>
+
+    <div id="insightList">
+
+        <p>Belum ada data.</p>
+
+    </div>
+
+</section>
+
+    <!-- Tombol -->
+    <section class="action">
+
+        <button id="btnTambah">
+            <i class="fa-solid fa-plus"></i>
+            Tambah Transaksi
+        </button>
+
+    </section>
+
+    <!-- Riwayat -->
+    <section class="history">
+
+        <div class="history-header">
+            <h2>Riwayat Transaksi</h2>
+        </div>
+        
+        <!-- Toolbar Search -->
+<div class="history-toolbar">
+
+    <!-- Search -->
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="🔍 Cari transaksi...">
+
+    <!-- Filter Jenis -->
+    <div class="filter-row">
+
+    <select id="filterJenis">
+
+        <option value="semua">Semua Jenis</option>
+        <option value="pemasukan">Pemasukan</option>
+        <option value="pengeluaran">Pengeluaran</option>
+
+    </select>
+
+    <select id="sortData">
+
+        <option value="terbaru">Terbaru</option>
+        <option value="terlama">Terlama</option>
+        <option value="besar">Nominal Terbesar</option>
+        <option value="kecil">Nominal Terkecil</option>
+
+    </select>
+
+</div>
+
+</div>
+
+        <div id="historyList">
+
+            <div class="empty">
+                <i class="fa-solid fa-receipt"></i>
+
+                <p>Belum ada transaksi.</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- ========================= -->
+<!-- Modal Tambah Transaksi -->
+<!-- ========================= -->
+
+<div class="modal" id="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2>Tambah Transaksi</h2>
+
+            <button id="closeModal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+        <form id="transactionForm">
+
+            <!-- Jenis -->
+            <div class="form-group">
+
+    <label>Jenis</label>
+
+    <select id="jenis" required>
+
+        <option value="">Pilih</option>
+        <option value="pemasukan">Pemasukan</option>
+        <option value="pengeluaran">Pengeluaran</option>
+
+    </select>
+
+</div>
+
+<div class="form-group">
+
+    <label>Kategori</label>
+
+    <select id="kategori" required>
+
+        <option value="">Pilih Kategori</option>
+
+    </select>
+
+</div>
+
+            <!-- Nominal -->
+
+            <div class="form-group">
+
+                <label>Nominal</label>
+
+                <input
+                    type="number"
+                    id="nominal"
+                    placeholder="Contoh : 50000"
+                    required>
+
+            </div>
+            
+            <input
+    type="hidden"
+    id="editID">
+
+            <!-- Keterangan -->
+
+            <div class="form-group">
+
+                <label>Keterangan</label>
+
+                <input
+                    type="text"
+                    id="keterangan"
+                    placeholder="Masukkan keterangan"
+                    required>
+
+            </div>
+            
+            <div class="form-group">
+
+    <label>Catatan</label>
+
+    <textarea
+        id="catatan"
+        rows="4"
+        placeholder="Catatan tambahan (opsional)">
+    </textarea>
+
+</div>
+            
+            <!-- Tanggal -->
+
+            <div class="form-group">
+
+                <label>Tanggal</label>
+
+                <input
+                    type="date"
+                    id="tanggal"
+                    required>
+
+            </div>
+
+            <!-- Tombol -->
+            
+            <button
+    type="submit"
+    class="btnSimpan"
+    id="submitButton">
+
+    <i class="fa-solid fa-floppy-disk"></i>
+
+    Simpan Transaksi
+
+</button>
+
+<button id="btnExportJson" class="btnSecondary">
+
+    <i class="fa-solid fa-download"></i>
+
+    Export Backup
+
+</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/transaksi.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/statistik.js"></script>
+<script src="js/backup.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
